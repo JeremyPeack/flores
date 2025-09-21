@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flores para Ti - 21 de Septiembre</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Estrellas de fondo */
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Container principal */
+        .container {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Título brillante */
+        .title {
+            font-size: 3em;
+            font-weight: 700;
+            color: #ffeb3b;
+            text-shadow:
+                    0 0 10px #ffeb3b,
+                    0 0 20px #ffeb3b,
+                    0 0 30px #ffeb3b,
+                    0 0 40px #ffeb3b;
+            margin-bottom: 20px;
+            text-align: center;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #ffeb3b, 0 0 20px #ffeb3b, 0 0 30px #ffeb3b; }
+            to { text-shadow: 0 0 20px #ffeb3b, 0 0 30px #ffeb3b, 0 0 40px #ffeb3b, 0 0 50px #ffeb3b; }
+        }
+
+        /* Tarjeta de información */
+        .info-card {
+            background: rgba(255, 235, 59, 0.1);
+            border: 2px solid #ffeb3b;
+            border-radius: 15px;
+            padding: 15px 25px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .date-icon {
+            width: 40px;
+            height: 40px;
+            background: #ffeb3b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #1a1a2e;
+        }
+
+        .date-text {
+            color: #ffeb3b;
+            font-weight: 600;
+        }
+
+        /* Contenedor de girasoles */
+        .sunflowers-container {
+            position: relative;
+            width: 300px;
+            height: 400px;
+            margin-bottom: 30px;
+        }
+
+        /* Botón de reproducir música */
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #ffeb3b, #ffc107);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            color: #1a1a2e;
+            box-shadow:
+                    0 0 20px rgba(255, 235, 59, 0.5),
+                    0 0 40px rgba(255, 235, 59, 0.3);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .play-button:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            box-shadow:
+                    0 0 30px rgba(255, 235, 59, 0.7),
+                    0 0 60px rgba(255, 235, 59, 0.5);
+        }
+
+        .play-button.playing {
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.05); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        /* Girasoles */
+        .sunflower {
+            position: absolute;
+            transform-origin: bottom center;
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+
+        .sunflower.show {
+            opacity: 1;
+        }
+
+        .stem {
+            width: 6px;
+            height: 150px;
+            background: linear-gradient(to bottom, #4caf50, #2e7d32);
+            border-radius: 3px;
+            position: relative;
+        }
+
+        .leaf {
+            position: absolute;
+            width: 20px;
+            height: 10px;
+            background: #4caf50;
+            border-radius: 50% 10px;
+            right: -15px;
+            top: 50px;
+            transform: rotate(-30deg);
+        }
+
+        .flower-head {
+            position: absolute;
+            top: -30px;
+            left: -22px;
+            width: 50px;
+            height: 50px;
+            background: #ffeb3b;
+            border-radius: 50%;
+            border: 3px solid #ff9800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: rotate 10s linear infinite;
+        }
+
+        .flower-center {
+            width: 15px;
+            height: 15px;
+            background: #8d6e63;
+            border-radius: 50%;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Pétalos */
+        .petal {
+            position: absolute;
+            width: 12px;
+            height: 25px;
+            background: #ffeb3b;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            transform-origin: bottom center;
+        }
+
+        .petal:nth-child(1) { transform: rotate(0deg) translateY(-20px); }
+        .petal:nth-child(2) { transform: rotate(45deg) translateY(-20px); }
+        .petal:nth-child(3) { transform: rotate(90deg) translateY(-20px); }
+        .petal:nth-child(4) { transform: rotate(135deg) translateY(-20px); }
+        .petal:nth-child(5) { transform: rotate(180deg) translateY(-20px); }
+        .petal:nth-child(6) { transform: rotate(225deg) translateY(-20px); }
+        .petal:nth-child(7) { transform: rotate(270deg) translateY(-20px); }
+        .petal:nth-child(8) { transform: rotate(315deg) translateY(-20px); }
+
+        /* Animación de crecimiento */
+        @keyframes growUp {
+            from {
+                transform: scaleY(0);
+                opacity: 0;
+            }
+            to {
+                transform: scaleY(1);
+                opacity: 1;
+            }
+        }
+
+        .sunflower.growing {
+            animation: growUp 2s ease-out forwards;
+        }
+
+        /* Control de audio */
+        .audio-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 235, 59, 0.2);
+            padding: 10px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            border: 1px solid #ffeb3b;
+        }
+
+        .volume-control {
+            color: #ffeb3b;
+            margin-right: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2em;
+            }
+
+            .sunflowers-container {
+                width: 250px;
+                height: 300px;
+            }
+
+            .play-button {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Estrellas de fondo -->
+<div class="stars" id="stars"></div>
+
+<div class="container">
+    <h1 class="title">Flores para Ti ✨</h1>
+
+    <div class="info-card">
+        <div class="date-icon">🎵</div>
+        <div class="date-text">BAD BUNNY - Baile Inolvidable ❤️</div>
+    </div>
+
+    <div class="sunflowers-container" id="sunflowersContainer">
+        <button class="play-button" id="playButton">
+            ▶️
+        </button>
+    </div>
+
+    <div class="audio-control">
+        <span class="volume-control">🔊</span>
+        <input type="range" id="volumeControl" min="0" max="1" step="0.1" value="0.7">
+    </div>
+</div>
+
+<!-- Audio elemento -->
+<audio id="backgroundMusic" loop>
+    <!-- CAMBIA ESTA URL POR TU ENLACE DE MÚSICA -->
+    <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" type="audio/wav">
+    Tu navegador no soporta el elemento de audio.
+</audio>
+
+<script>
+    // Variables globales
+    const playButton = document.getElementById('playButton');
+    const backgroundMusic = document.getElementById('backgroundMusic');
+    const volumeControl = document.getElementById('volumeControl');
+    const sunflowersContainer = document.getElementById('sunflowersContainer');
+    let isPlaying = false;
+    let sunflowers = [];
+
+    // Crear estrellas de fondo
+    function createStars() {
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 50; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.width = star.style.height = Math.random() * 3 + 1 + 'px';
+            star.style.animationDelay = Math.random() * 2 + 's';
+            starsContainer.appendChild(star);
+        }
+    }
+
+    // Crear un girasol
+    function createSunflower(x, y, delay = 0) {
+        const sunflower = document.createElement('div');
+        sunflower.className = 'sunflower';
+        sunflower.style.left = x + 'px';
+        sunflower.style.bottom = y + 'px';
+
+        sunflower.innerHTML = `
+                <div class="stem">
+                    <div class="leaf"></div>
+                </div>
+                <div class="flower-head">
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="flower-center"></div>
+                </div>
+            `;
+
+        setTimeout(() => {
+            sunflower.classList.add('growing');
+            sunflower.classList.add('show');
+        }, delay);
+
+        return sunflower;
+    }
+
+    // Animación de girasoles
+    function animateSunflowers() {
+        // Limpiar girasoles anteriores
+        sunflowersContainer.innerHTML = '<button class="play-button" id="playButton">⏸️</button>';
+
+        // Crear nuevos girasoles
+        const positions = [
+            {x: 50, y: 0},
+            {x: 125, y: 0},
+            {x: 200, y: 0},
+            {x: 25, y: 80},
+            {x: 100, y: 80},
+            {x: 175, y: 80},
+            {x: 250, y: 80}
+        ];
+
+        positions.forEach((pos, index) => {
+            const sunflower = createSunflower(pos.x, pos.y, index * 300);
+            sunflowersContainer.appendChild(sunflower);
+        });
+
+        // Reconfigurar el botón
+        const newPlayButton = document.getElementById('playButton');
+        newPlayButton.onclick = toggleMusic;
+    }
+
+    // Función para reproducir/pausar música
+    function toggleMusic() {
+        if (!isPlaying) {
+            // 🎵 BAD BUNNY - BAILE INOLVIDABLE
+            // Reemplaza esta URL con un enlace directo al archivo MP3
+            backgroundMusic.src = "AQUI_VA_TU_ENLACE_DIRECTO_DE_AUDIO.mp3";
+            backgroundMusic.volume = volumeControl.value;
+
+            backgroundMusic.play().then(() => {
+                isPlaying = true;
+                playButton.innerHTML = '⏸️';
+                playButton.classList.add('playing');
+                animateSunflowers();
+            }).catch(error => {
+                console.error('Error al reproducir audio:', error);
+                alert('No se pudo reproducir la música. Por favor, proporciona un enlace válido.');
+            });
+        } else {
+            backgroundMusic.pause();
+            isPlaying = false;
+            playButton.innerHTML = '▶️';
+            playButton.classList.remove('playing');
+        }
+    }
+
+    // Control de volumen
+    volumeControl.addEventListener('input', (e) => {
+        backgroundMusic.volume = e.target.value;
+    });
+
+    // Eventos
+    playButton.addEventListener('click', toggleMusic);
+
+    // Inicializar
+    createStars();
+
+    // Mensaje para cambiar la URL de música
+    console.log('🎵 BAD BUNNY - BAILE INOLVIDABLE');
+    console.log('📝 Para agregar la canción, necesitas un enlace DIRECTO al archivo MP3');
+    console.log('❌ Los enlaces de YouTube NO funcionan en páginas web');
+    console.log('✅ Busca la canción en SoundCloud, Archive.org o sube el MP3 a tu servidor');
+    console.log('🔧 Cambia la línea que dice: backgroundMusic.src = "AQUI_VA_TU_ENLACE..."');
+</script>
+</body>
+</html>
